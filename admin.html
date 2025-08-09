@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Add Job</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #eef; }
+        h1 { color: #333; }
+        input, textarea { display: block; width: 300px; margin-bottom: 10px; padding: 5px; }
+        button { padding: 8px 15px; }
+    </style>
+</head>
+<body>
+    <h1>Admin Panel - Add New Job</h1>
+    <div id="loginSection">
+        <p>Enter password to continue:</p>
+        <input type="password" id="password">
+        <button onclick="checkPassword()">Login</button>
+    </div>
+
+    <div id="jobForm" style="display:none;">
+        <input type="text" id="jobTitle" placeholder="Job Title">
+        <textarea id="jobDescription" placeholder="Job Description"></textarea>
+        <button onclick="addJob()">Add Job</button>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = "12345"; // change password here
+
+        function checkPassword() {
+            const pass = document.getElementById('password').value;
+            if(pass === ADMIN_PASSWORD) {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('jobForm').style.display = 'block';
+            } else {
+                alert('Wrong password!');
+            }
+        }
+
+        function addJob() {
+            const title = document.getElementById('jobTitle').value;
+            const description = document.getElementById('jobDescription').value;
+            if(title && description) {
+                const jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+                jobs.unshift({ title, description, date: new Date().toLocaleDateString() });
+                localStorage.setItem('jobs', JSON.stringify(jobs));
+                alert('Job added successfully!');
+                document.getElementById('jobTitle').value = '';
+                document.getElementById('jobDescription').value = '';
+            } else {
+                alert('Please fill out all fields.');
+            }
+        }
+    </script>
+</body>
+</html>

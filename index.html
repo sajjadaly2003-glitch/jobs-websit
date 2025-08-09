@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Latest Jobs</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        .job { background: white; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .date { color: gray; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>Latest Jobs</h1>
+    <div id="jobs"></div>
+
+    <script>
+        const jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+        const jobsContainer = document.getElementById('jobs');
+        if(jobs.length === 0) {
+            jobsContainer.innerHTML = "<p>No jobs posted yet.</p>";
+        } else {
+            jobs.forEach(job => {
+                const div = document.createElement('div');
+                div.className = 'job';
+                div.innerHTML = `<h3>${job.title}</h3><p>${job.description}</p><div class="date">${job.date}</div>`;
+                jobsContainer.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
